@@ -1,0 +1,48 @@
+{
+  ".claude/hooks/file-size.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-len": {
+      "count": 4
+    }
+  },
+  "android/tools/make-keys.js": {
+    "max-len": {
+      "count": 5
+    }
+  },
+  "com.altbryson.firetv.sdPlugin/bin/adb.js": {
+    "max-len": {
+      "count": 3
+    }
+  },
+  "com.altbryson.firetv.sdPlugin/bin/icons.js": {
+    "max-len": {
+      "count": 13
+    }
+  },
+  "com.altbryson.firetv.sdPlugin/bin/plugin.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-len": {
+      "count": 2
+    }
+  },
+  "com.altbryson.firetv.sdPlugin/pi/pi.js": {
+    "max-len": {
+      "count": 1
+    }
+  },
+  "tools/make-icons.js": {
+    "max-len": {
+      "count": 5
+    }
+  },
+  "tools/test-harness.js": {
+    "max-len": {
+      "count": 4
+    }
+  }
+}

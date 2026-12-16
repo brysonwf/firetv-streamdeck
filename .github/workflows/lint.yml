@@ -1,0 +1,16 @@
+# Size/shape lint (Bryson 2026-12-14: "put linting rules on all of our actions"). Config: eslint.config.mjs at the
+# repo root (source of truth: altbryson.com/tools/lint/). Old violations are frozen in eslint-suppressions.json;
+# a new or grown violation fails this check. Fix one, then: npx eslint@9 . --prune-suppressions
+name: Lint
+on:
+  push:
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes eslint@9 .
