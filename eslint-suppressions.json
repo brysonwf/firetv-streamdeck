@@ -9,7 +9,7 @@
   },
   "android/tools/make-keys.js": {
     "max-len": {
-      "count": 5
+      "count": 1
     }
   },
   "com.altbryson.firetv.sdPlugin/bin/adb.js": {
