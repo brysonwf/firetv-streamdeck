@@ -8,7 +8,7 @@ package com.altbryson.deckremote;
  * Fire OS refuses adb connections that start on the TV itself, so nothing here injects raw key codes:
  *  NAV    arrows / OK / Back / Home / Sleep through the app's accessibility service (NavService)
  *  MEDIA  media keys sent to the playing app's media session (AudioManager.dispatchMediaKeyEvent)
- *  VOLUME Android's volume (AudioManager)
+ *  VOLUME volume keys, sent the same way as media keys (AudioManager.dispatchMediaKeyEvent)
  *  FOLDER switch the deck to the apps page
  */
 final class Layout {

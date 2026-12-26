@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
         state.setTextSize(22); state.setTextColor(Color.rgb(255, 153, 0)); state.setPadding(0, 24, 0, 24);
         TextView help = new TextView(this);
         help.setTextSize(16); help.setTextColor(Color.rgb(170, 176, 188));
-        help.setText("Keys:  Back  Up  Home  Vol+  Paramount+\n        Left  OK  Right  Vol-  Peacock\n        Play/Pause  Down  Fast forward  Mute  Prime Video\n\n"
+        help.setText("Keys:  Back  Up  Home  Vol+  Apps\n        Left  OK  Right  Vol-  Rewind\n        Play/Pause  Down  Fast forward  Mute  Sleep\n\n"
                 + "Arrows, OK and Back use the app's navigation service (Settings > Accessibility).\n"
                 + "Runs in the background and starts with the TV. You can press Back to leave this screen.");
         l.addView(title); l.addView(state); l.addView(help);

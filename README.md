@@ -4,6 +4,7 @@ Turn an Elgato Stream Deck into a Fire TV remote. Plug the Stream Deck straight 
 this app (running on the Fire TV itself) draws the key images and drives the TV. No PC, no root.
 
 Built and tested with a Stream Deck Original V2 (15 keys, USB `0fd9:006d`) on a Fire TV Cube (3rd gen, Fire OS 7).
+The app also accepts the MK.2 (`0fd9:0080`), but no test with one is recorded.
 
 ## `android/` - the Fire TV app
 
@@ -24,7 +25,8 @@ Built and tested with a Stream Deck Original V2 (15 keys, USB `0fd9:006d`) on a 
 - On the Fire TV home screen (Jetpack Compose), the launcher pulls input focus back to its banner, so the arrows move
   **accessibility focus** instead and the app draws its own highlight box; OK clicks that item. This needs touch
   exploration, which some apps read as "screen reader on".
-- Play/pause/FF: media key events to the playing app. Volume: Android's volume. Apps: their launch intents.
+- Play/pause/FF: media key events to the playing app. Volume: volume key events, sent the same way.
+  Apps: their launch intents.
 - **Why not ADB?** Fire OS drops ADB connections that start on the TV itself (127.0.0.1 or its own LAN IP), so the
   "local ADB" trick older remapper apps used doesn't work. This app doesn't try to get around that.
 
@@ -34,7 +36,7 @@ Built and tested with a Stream Deck Original V2 (15 keys, USB `0fd9:006d`) on a 
 
 ### Build (no Android Studio / Gradle)
 1. `android/tools/wsl-setup-sdk.sh` once (WSL or Linux: OpenJDK 17, cmdline-tools, android-28, build-tools 34).
-2. `node android/tools/make-keys.js <path to puppeteer>` draws the key images.
+2. `node android/tools/make-keys.js <path to puppeteer>` draws the key images (not the app icon or banner).
 3. `android/tools/build.sh` -> `android/build/deckremote.apk` (makes a local signing key on first run; keep it to
    install updates over the same app).
 4. Install: `adb -s <fire-tv-ip>:5555 install -r android/build/deckremote.apk`.
@@ -47,7 +49,7 @@ Built and tested with a Stream Deck Original V2 (15 keys, USB `0fd9:006d`) on a 
 3. Change the layout in `android/src/com/altbryson/deckremote/Layout.java` (then rerun `make-keys.js`).
 
 Testing from a PC: `android/tools/nav-test.sh <adb> <serial> up up right select` presses keys through the debug
-`TestReceiver` and dumps the screen.
+`TestReceiver` and prints where the highlight is (on the home screen, from the app's own log).
 
 ## `com.altbryson.firetv.sdPlugin/` - Stream Deck plugin for a PC (alternative)
 For a Stream Deck plugged into a PC instead: "Remote key" and "Open app" actions that send ADB commands to a Fire TV
